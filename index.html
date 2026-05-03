@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CryptoSuite Cloud App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #f4f6f9;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+        }
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🔐 CryptoSuite Cloud App</h1>
+    <p>Deployed using Netlify</p>
+
+    <input type="text" id="text" placeholder="Enter text here">
+
+    <br><br>
+
+    <button onclick="encrypt()">Encrypt</button>
+    <button onclick="decrypt()">Decrypt</button>
+
+    <div id="result"></div>
+
+    <script>
+        function encrypt() {
+            let text = document.getElementById("text").value;
+            let result = btoa(text);
+            document.getElementById("result").innerText = "Encrypted: " + result;
+        }
+
+        function decrypt() {
+            let text = document.getElementById("text").value;
+            let result = atob(text);
+            document.getElementById("result").innerText = "Decrypted: " + result;
+        }
+    </script>
+
+</body>
+</html>
